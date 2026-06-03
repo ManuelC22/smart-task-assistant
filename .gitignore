@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment variables — NEVER commit real values
+.env
+.env.local
+.env.development
+.env.production
+.env.staging
+*.pem
+*.key
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# TypeScript
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Docker
+.docker/
+
+# TanStack Router generated files (committed to track changes, but exclude local cache)
+# src/app/router/routeTree.gen.ts is tracked in git
+
+# TypeORM migrations (tracked in git — never ignore)
+# apps/backend/src/shared/infrastructure/database/migrations/
+
+# Test coverage
+*.lcov

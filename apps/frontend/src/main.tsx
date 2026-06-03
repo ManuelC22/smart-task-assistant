@@ -1,27 +1,24 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { RouterProvider, createRouter } from '@tanstack/react-router';
+import { routeTree } from './app/router/routeTree.gen';
 import { initSentry } from './app/sentry';
+import './styles.css';
 
-initSentry();
-import { RouterProvider, createRouter, createRootRoute, createRoute } from '@tanstack/react-router';
-
-const rootRoute = createRootRoute();
-
-const indexRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/',
-  component: () => <div>Smart Task Assistant</div>,
+// Create router first, then pass to Sentry
+const router = createRouter({
+  routeTree,
+  defaultPreload: 'intent',
 });
-
-const routeTree = rootRoute.addChildren([indexRoute]);
-
-const router = createRouter({ routeTree });
 
 declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router;
   }
 }
+
+// Initialize Sentry with the router for transaction tracking
+initSentry(router);
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Root element not found');

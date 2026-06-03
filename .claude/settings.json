@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xargs head -20)",
+      "Bash(pnpm --filter backend type-check)",
+      "Bash(pnpm --filter backend lint)",
+      "Bash(pnpm install *)",
+      "Bash(grep -v \"^$\")",
+      "Bash(pnpm --filter backend test)",
+      "Bash(pnpm --filter backend build)"
+    ]
+  }
+}
