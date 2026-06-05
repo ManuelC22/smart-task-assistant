@@ -18,9 +18,11 @@ import { TOKEN_ENCRYPTION_PORT } from './application/ports/token-encryption.port
 import { OAUTH_STATE_PORT } from './application/ports/oauth-state.port';
 import { CALENDAR_TOKEN_STORE_PORT } from './application/ports/calendar-token-store.port';
 import { IdentityModule } from '../identity/identity.module';
+import { AuditModule } from '../audit/audit.module';
 
 @Module({
   imports: [
+    AuditModule,
     IdentityModule,
     TypeOrmModule.forFeature([
       CalendarIntegrationOrmEntity,

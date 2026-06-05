@@ -15,8 +15,13 @@ import { CurrentUser } from '../../../identity/presentation/decorators/current-u
 import { GetProfileUseCase } from '../../application/use-cases/get-profile.use-case';
 import { UpdateProfileUseCase } from '../../application/use-cases/update-profile.use-case';
 import { UpdateLifeAreaTargetsUseCase } from '../../application/use-cases/update-life-area-targets.use-case';
+import { SetWorkScheduleProfileUseCase } from '../../application/use-cases/set-work-schedule-profile.use-case';
 import { UpdateProfileDto, ProfileResponseDto } from '../dtos/profile.dto';
 import { UpdateLifeAreaTargetsDto } from '../dtos/life-area-targets.dto';
+import {
+  SetWorkScheduleProfileDto,
+  WorkScheduleProfileResponseDto,
+} from '../dtos/work-schedule-profile.dto';
 import { UserProfile } from '../../domain/entities/user-profile.entity';
 import { LifeAreaTargets } from '../../domain/value-objects/life-area-targets.vo';
 
@@ -30,6 +35,8 @@ export class UsersController {
     @Inject(UpdateProfileUseCase) private readonly updateProfile: UpdateProfileUseCase,
     @Inject(UpdateLifeAreaTargetsUseCase)
     private readonly updateLifeAreaTargets: UpdateLifeAreaTargetsUseCase,
+    @Inject(SetWorkScheduleProfileUseCase)
+    private readonly setWorkScheduleProfile: SetWorkScheduleProfileUseCase,
   ) {}
 
   @Get()
@@ -61,6 +68,22 @@ export class UsersController {
     @CurrentUser() user: { userId: string },
   ): Promise<LifeAreaTargets> {
     return this.updateLifeAreaTargets.execute({ userId: user.userId, ...dto });
+  }
+
+  @Put('schedule-profile')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Set work schedule profile for the current user' })
+  async putScheduleProfile(
+    @Body() dto: SetWorkScheduleProfileDto,
+    @CurrentUser() user: { userId: string },
+  ): Promise<WorkScheduleProfileResponseDto> {
+    return this.setWorkScheduleProfile.execute({
+      userId: user.userId,
+      scheduleType: dto.scheduleType,
+      workDays: dto.workDays,
+      workStartTime: dto.workStartTime,
+      workEndTime: dto.workEndTime,
+    });
   }
 
   private mapProfile(profile: UserProfile): ProfileResponseDto {

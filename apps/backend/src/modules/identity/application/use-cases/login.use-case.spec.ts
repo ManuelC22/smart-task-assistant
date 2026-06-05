@@ -6,6 +6,7 @@ import { IRefreshTokenRepository } from '../../domain/repositories/refresh-token
 import { IPasswordHasher } from '../ports/password-hasher.port';
 import { ITokenService } from '../ports/token-service.port';
 import { IAuditLogger } from '../ports/audit-logger.port';
+import { MetricsService } from '../../../../shared/observability/metrics.service';
 
 const makeUser = (overrides: Partial<Parameters<typeof User.create>[0]> = {}): User =>
   User.create({
@@ -29,6 +30,7 @@ describe('LoginUseCase', () => {
   let hasher: jest.Mocked<IPasswordHasher>;
   let tokenService: jest.Mocked<ITokenService>;
   let audit: jest.Mocked<IAuditLogger>;
+  let metrics: jest.Mocked<MetricsService>;
 
   beforeEach(() => {
     userRepo = {
@@ -48,8 +50,9 @@ describe('LoginUseCase', () => {
     hasher = { hash: jest.fn(), verify: jest.fn() };
     tokenService = { generateTokenPair: jest.fn(), verifyAccessToken: jest.fn() };
     audit = { log: jest.fn() };
+    metrics = { increment: jest.fn(), recordLatency: jest.fn(), getCounter: jest.fn(), getPercentile: jest.fn(), snapshot: jest.fn() } as unknown as jest.Mocked<MetricsService>;
 
-    useCase = new LoginUseCase(userRepo, tokenRepo, hasher, tokenService, audit);
+    useCase = new LoginUseCase(userRepo, tokenRepo, hasher, tokenService, audit, metrics);
   });
 
   it('should return tokens on valid credentials', async () => {

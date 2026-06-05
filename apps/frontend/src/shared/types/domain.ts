@@ -105,6 +105,48 @@ export interface LifeBalanceData {
   deviations: Record<TaskCategory, number>;
 }
 
+// ── Analytics summary types ───────────────────────────────────────────────────
+export interface CategoryCompletionRate {
+  total: number;
+  completed: number;
+  completionRate: number; // 0–100
+  missedCount: number;
+  rescheduledCount: number;
+}
+
+export interface AnalyticsSummary {
+  overall: {
+    completionRate: number; // 0–100
+    rescheduledRate: number; // 0–100
+    conflictRate: number; // 0–100
+    totalTasks: number;
+    completedTasks: number;
+    missedTasks: number;
+    rescheduledTasks: number;
+  };
+  byCategory: Record<TaskCategory, CategoryCompletionRate>;
+}
+
+// ── Planning run history types ────────────────────────────────────────────────
+export type PlanningRunStatus = 'success' | 'partial' | 'failed';
+
+export interface PlanningRunHistoryItem {
+  id: string;
+  createdAt: string; // ISO datetime
+  status: PlanningRunStatus;
+  scheduledBlocksCount: number;
+  rejectedTasksCount: number;
+  conflictsCount: number;
+  rulesVersion: string;
+}
+
+export interface PlanningRunsHistoryPage {
+  items: PlanningRunHistoryItem[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
 // ── Visual constants ──────────────────────────────────────────────────────────
 export const CATEGORY_COLORS: Record<TaskCategory, string> = {
   work: '#3B82F6',

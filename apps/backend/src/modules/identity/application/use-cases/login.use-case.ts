@@ -1,6 +1,7 @@
 import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { v4 as uuidv4 } from 'uuid';
 import * as crypto from 'crypto';
+import { MetricsService } from '../../../../shared/observability/metrics.service';
 import { IUserRepository, USER_REPOSITORY } from '../../domain/repositories/user.repository.interface';
 import { IRefreshTokenRepository, REFRESH_TOKEN_REPOSITORY } from '../../domain/repositories/refresh-token.repository.interface';
 import { RefreshToken } from '../../domain/entities/refresh-token.entity';
@@ -29,6 +30,7 @@ export class LoginUseCase {
     @Inject(PASSWORD_HASHER) private readonly hasher: IPasswordHasher,
     @Inject(TOKEN_SERVICE) private readonly tokenService: ITokenService,
     @Inject(AUDIT_LOGGER) private readonly audit: IAuditLogger,
+    private readonly metrics: MetricsService,
   ) {}
 
   async execute(input: LoginInput): Promise<LoginOutput> {
@@ -48,6 +50,7 @@ export class LoginUseCase {
         ipAddress: input.ipAddress,
         correlationId: input.correlationId,
       });
+      this.metrics.increment('auth_failures_total');
       throw new UnauthorizedException('Invalid credentials');
     }
 

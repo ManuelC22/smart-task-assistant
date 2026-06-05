@@ -1,5 +1,26 @@
 # MVP Technical Backlog - Smart Task Assistant SaaS
 
+## 📊 Estado Actual (2026-06-03)
+
+**Completado: 55/153 items (36%)**
+
+### ✅ Completadas Recientemente:
+- **Phase 2 — Planning MVP** (28 items) — Motor de planificación con priorityScore, 10+ reglas, life-area balance
+- **Phase 3 — Google Calendar Integration** (24 items) — OAuth 2.0, sincronización, UI en `/settings`
+- **Sentry Integration** — Error monitoring global, transaction tracing, React Query integration
+
+### 🟢 Listo para Testing:
+- Planning Calendar UI (diaria, semanal, mensual)
+- Google Calendar connect/sync/disconnect
+- Life-balance dashboard
+- Endpoints: `/api/v1/planning/*`, `/api/v1/integrations/google-calendar/*`
+
+### ⏳ Próximas Prioridades:
+1. Phase 1 — Database migrations formales y Phase 1 refinamientos
+2. Phase 4 — Analytics module y observabilidad mejorada
+
+---
+
 ## Convenciones
 
 - **ID**: `PHASE-CONTEXT-NNN`
@@ -150,53 +171,53 @@
 
 | ID | Tipo | Prioridad | Estado | Título |
 |---|---|---|---|---|
-| P2-PLAN-001 | FEATURE | P0 | TODO | Definir contrato de entrada del planning engine: preferencias, disponibilidad, tareas, bloques existentes, eventos de calendario |
-| P2-PLAN-002 | FEATURE | P0 | TODO | Definir contrato de salida: bloques sugeridos, conflictos, tareas rechazadas con razón, impacto en balance, metadata, versión de reglas |
-| P2-PLAN-003 | FEATURE | P0 | TODO | Implementar cálculo de `priorityScore` con factores: prioridad explícita, urgencia de deadline, déficit de categoría, duración, flexibilidad, ajuste de energía, recurrencia |
-| P2-PLAN-004 | FEATURE | P0 | TODO | Implementar regla: ejercicio recomendado en mañana temprana, tarde o noche |
-| P2-PLAN-005 | FEATURE | P0 | TODO | Implementar regla: trabajo profundo y estudio en ventanas de alta energía |
-| P2-PLAN-006 | FEATURE | P0 | TODO | Implementar regla: ocio y descanso extendido en fines de semana o festivos |
-| P2-PLAN-007 | FEATURE | P0 | TODO | Implementar regla: tareas de alta prioridad antes que tareas flexibles de baja prioridad |
-| P2-PLAN-008 | FEATURE | P0 | TODO | Implementar regla: escalación de prioridad por proximidad de deadline |
-| P2-PLAN-009 | FEATURE | P0 | TODO | Implementar regla: bloques de social y ocio no se eliminan completamente en sobrecarga de trabajo |
-| P2-PLAN-010 | FEATURE | P0 | TODO | Implementar regla: protección de descanso mínimo semanal |
-| P2-PLAN-011 | FEATURE | P0 | TODO | Implementar regla: no programar fuera de ventanas de disponibilidad del usuario |
-| P2-PLAN-012 | FEATURE | P0 | TODO | Implementar detección de conflictos entre bloques planificados |
-| P2-PLAN-013 | FEATURE | P1 | TODO | Implementar soporte para tareas splittable con duración mínima de bloque |
-| P2-PLAN-014 | FEATURE | P1 | TODO | Versionado de configuración de reglas como constantes en dominio; el use case inyecta la versión al planning engine — el engine no accede a BD para leer su propia configuración |
-| P2-PLAN-015 | FEATURE | P1 | TODO | Use case: ejecutar planning run para un usuario |
-| P2-PLAN-016 | FEATURE | P1 | TODO | Persistir resultado del planning run con metadata y versión de reglas |
-| P2-PLAN-017 | FEATURE | P1 | TODO | Controller REST: `POST /planning/run` |
-| P2-PLAN-018 | FEATURE | P1 | TODO | Controller REST: `GET /planning/runs/:id` |
-| P2-PLAN-019 | TEST | P0 | TODO | Unit tests: cálculo de priorityScore con todos los factores |
-| P2-PLAN-020 | TEST | P0 | TODO | Unit tests: cada regla de planificación de forma aislada |
-| P2-PLAN-021 | TEST | P1 | TODO | Integration test: planning run completo con escenario real de usuario |
+| P2-PLAN-001 | FEATURE | P0 | DONE | Definir contrato de entrada del planning engine: preferencias, disponibilidad, tareas, bloques existentes, eventos de calendario |
+| P2-PLAN-002 | FEATURE | P0 | DONE | Definir contrato de salida: bloques sugeridos, conflictos, tareas rechazadas con razón, impacto en balance, metadata, versión de reglas |
+| P2-PLAN-003 | FEATURE | P0 | DONE | Implementar cálculo de `priorityScore` con factores: prioridad explícita, urgencia de deadline, déficit de categoría, duración, flexibilidad, ajuste de energía, recurrencia |
+| P2-PLAN-004 | FEATURE | P0 | DONE | Implementar regla: ejercicio recomendado en mañana temprana, tarde o noche |
+| P2-PLAN-005 | FEATURE | P0 | DONE | Implementar regla: trabajo profundo y estudio en ventanas de alta energía |
+| P2-PLAN-006 | FEATURE | P0 | DONE | Implementar regla: ocio y descanso extendido en fines de semana o festivos |
+| P2-PLAN-007 | FEATURE | P0 | DONE | Implementar regla: tareas de alta prioridad antes que tareas flexibles de baja prioridad |
+| P2-PLAN-008 | FEATURE | P0 | DONE | Implementar regla: escalación de prioridad por proximidad de deadline |
+| P2-PLAN-009 | FEATURE | P0 | DONE | Implementar regla: bloques de social y ocio no se eliminan completamente en sobrecarga de trabajo |
+| P2-PLAN-010 | FEATURE | P0 | DONE | Implementar regla: protección de descanso mínimo semanal |
+| P2-PLAN-011 | FEATURE | P0 | DONE | Implementar regla: no programar fuera de ventanas de disponibilidad del usuario |
+| P2-PLAN-012 | FEATURE | P0 | DONE | Implementar detección de conflictos entre bloques planificados |
+| P2-PLAN-013 | FEATURE | P1 | DONE | Implementar soporte para tareas splittable con duración mínima de bloque |
+| P2-PLAN-014 | FEATURE | P1 | DONE | Versionado de configuración de reglas como constantes en dominio; el use case inyecta la versión al planning engine — el engine no accede a BD para leer su propia configuración |
+| P2-PLAN-015 | FEATURE | P1 | DONE | Use case: ejecutar planning run para un usuario |
+| P2-PLAN-016 | FEATURE | P1 | DONE | Persistir resultado del planning run con metadata y versión de reglas |
+| P2-PLAN-017 | FEATURE | P1 | DONE | Controller REST: `POST /planning/run` |
+| P2-PLAN-018 | FEATURE | P1 | DONE | Controller REST: `GET /planning/runs/:id` |
+| P2-PLAN-019 | TEST | P0 | DONE | Unit tests: cálculo de priorityScore con todos los factores |
+| P2-PLAN-020 | TEST | P0 | DONE | Unit tests: cada regla de planificación de forma aislada |
+| P2-PLAN-021 | TEST | P1 | DONE | Integration test: planning run completo con escenario real de usuario |
 
 ### 2.2 Life-Area Balance Module (Backend)
 
 | ID | Tipo | Prioridad | Estado | Título |
 |---|---|---|---|---|
-| P2-BAL-001 | FEATURE | P1 | TODO | Use case: calcular distribución real de tiempo por categoría (planificado y completado) |
-| P2-BAL-002 | FEATURE | P1 | TODO | Use case: calcular desviación vs porcentajes objetivo del usuario |
-| P2-BAL-003 | FEATURE | P1 | TODO | Controller REST: `GET /analytics/life-balance` |
-| P2-BAL-004 | TEST | P1 | TODO | Unit tests: cálculo de balance y desviación de categorías |
+| P2-BAL-001 | FEATURE | P1 | DONE | Use case: calcular distribución real de tiempo por categoría (planificado y completado) |
+| P2-BAL-002 | FEATURE | P1 | DONE | Use case: calcular desviación vs porcentajes objetivo del usuario |
+| P2-BAL-003 | FEATURE | P1 | DONE | Controller REST: `GET /analytics/life-balance` |
+| P2-BAL-004 | TEST | P1 | DONE | Unit tests: cálculo de balance y desviación de categorías |
 
 ### 2.3 Frontend - Planning Calendar
 
 | ID | Tipo | Prioridad | Estado | Título |
 |---|---|---|---|---|
-| P2-FE-001 | FEATURE | P1 | TODO | Vista de calendario diario con bloques de tareas |
-| P2-FE-002 | FEATURE | P1 | TODO | Vista de calendario semanal con bloques de tareas |
-| P2-FE-003 | FEATURE | P2 | TODO | Vista de calendario mensual |
-| P2-FE-004 | FEATURE | P1 | TODO | Indicadores visuales de prioridad de tarea |
-| P2-FE-005 | FEATURE | P1 | TODO | Indicadores visuales de categoría de vida |
-| P2-FE-006 | FEATURE | P1 | TODO | Visualización de conflictos en calendario |
-| P2-FE-007 | FEATURE | P1 | TODO | Visualización de bloques sugeridos vs confirmados |
-| P2-FE-008 | FEATURE | P1 | TODO | Visualización de tareas completadas y postponidas |
-| P2-FE-009 | FEATURE | P1 | TODO | Panel de gestión de tareas: crear, editar, completar, postponer, cancelar |
-| P2-FE-010 | FEATURE | P1 | TODO | Pantalla de life-balance dashboard con porcentajes reales vs objetivos |
-| P2-FE-011 | FEATURE | P1 | TODO | Acción de usuario para ejecutar planning run |
-| P2-FE-012 | FEATURE | P1 | TODO | Visualización de tareas rechazadas con motivo del planning engine |
+| P2-FE-001 | FEATURE | P1 | DONE | Vista de calendario diario con bloques de tareas |
+| P2-FE-002 | FEATURE | P1 | DONE | Vista de calendario semanal con bloques de tareas |
+| P2-FE-003 | FEATURE | P2 | DONE | Vista de calendario mensual |
+| P2-FE-004 | FEATURE | P1 | DONE | Indicadores visuales de prioridad de tarea |
+| P2-FE-005 | FEATURE | P1 | DONE | Indicadores visuales de categoría de vida |
+| P2-FE-006 | FEATURE | P1 | DONE | Visualización de conflictos en calendario |
+| P2-FE-007 | FEATURE | P1 | DONE | Visualización de bloques sugeridos vs confirmados |
+| P2-FE-008 | FEATURE | P1 | DONE | Visualización de tareas completadas y postponidas |
+| P2-FE-009 | FEATURE | P1 | DONE | Panel de gestión de tareas: crear, editar, completar, postponer, cancelar |
+| P2-FE-010 | FEATURE | P1 | DONE | Pantalla de life-balance dashboard con porcentajes reales vs objetivos |
+| P2-FE-011 | FEATURE | P1 | DONE | Acción de usuario para ejecutar planning run |
+| P2-FE-012 | FEATURE | P1 | DONE | Visualización de tareas rechazadas con motivo del planning engine |
 
 ---
 
@@ -206,43 +227,43 @@
 
 | ID | Tipo | Prioridad | Estado | Título |
 |---|---|---|---|---|
-| P3-CAL-001 | FEATURE | P0 | TODO | Configurar OAuth 2.0 con Google Calendar (scopes mínimos requeridos) |
-| P3-CAL-002 | SECURITY | P0 | TODO | Cifrar provider tokens en reposo (AES-256 o KMS) |
-| P3-CAL-003 | SECURITY | P0 | TODO | No exponer provider tokens al frontend ni a logs |
-| P3-CAL-004 | FEATURE | P0 | TODO | Use case: iniciar flujo OAuth (generar URL de autorización) |
-| P3-CAL-005 | FEATURE | P0 | TODO | Use case: completar flujo OAuth (recibir callback, almacenar tokens cifrados) |
-| P3-CAL-006 | FEATURE | P0 | TODO | Use case: refresh automático de Google access token cuando expira |
-| P3-CAL-007 | FEATURE | P0 | TODO | Use case: sincronizar eventos de Google Calendar del usuario (lectura) |
-| P3-CAL-008 | FEATURE | P0 | TODO | Use case: detectar bloques ocupados del usuario en rango de fechas |
-| P3-CAL-009 | FEATURE | P1 | TODO | Use case: crear bloque de tarea planificada en Google Calendar (opcional por usuario) |
-| P3-CAL-010 | FEATURE | P1 | TODO | Use case: desconectar integración con revocación de token en Google |
-| P3-CAL-011 | FEATURE | P1 | TODO | Operación de sync idempotente (evitar duplicados en `external_calendar_events`) |
-| P3-CAL-012 | FEATURE | P1 | TODO | Manejo de fallos del proveedor externo con reintentos seguros |
-| P3-CAL-013 | FEATURE | P1 | TODO | Controller REST: `GET /integrations/google-calendar/connect` |
-| P3-CAL-014 | FEATURE | P1 | TODO | Controller REST: `GET /integrations/google-calendar/callback` |
-| P3-CAL-015 | FEATURE | P1 | TODO | Controller REST: `POST /integrations/google-calendar/sync` |
-| P3-CAL-016 | FEATURE | P1 | TODO | Controller REST: `DELETE /integrations/google-calendar` |
-| P3-CAL-017 | FEATURE | P1 | TODO | Controller REST: `GET /integrations/google-calendar/status` |
-| P3-CAL-018 | SECURITY | P0 | TODO | Validar state parameter del callback OAuth para prevenir CSRF |
-| P3-CAL-019 | TEST | P1 | TODO | Integration tests: flujo OAuth completo con mock de Google |
-| P3-CAL-020 | TEST | P1 | TODO | Unit tests: detección de conflictos con bloques de Google Calendar |
+| P3-CAL-001 | FEATURE | P0 | DONE | Configurar OAuth 2.0 con Google Calendar (scopes mínimos requeridos) |
+| P3-CAL-002 | SECURITY | P0 | DONE | Cifrar provider tokens en reposo (AES-256 o KMS) |
+| P3-CAL-003 | SECURITY | P0 | DONE | No exponer provider tokens al frontend ni a logs |
+| P3-CAL-004 | FEATURE | P0 | DONE | Use case: iniciar flujo OAuth (generar URL de autorización) |
+| P3-CAL-005 | FEATURE | P0 | DONE | Use case: completar flujo OAuth (recibir callback, almacenar tokens cifrados) |
+| P3-CAL-006 | FEATURE | P0 | DONE | Use case: refresh automático de Google access token cuando expira |
+| P3-CAL-007 | FEATURE | P0 | DONE | Use case: sincronizar eventos de Google Calendar del usuario (lectura) |
+| P3-CAL-008 | FEATURE | P0 | DONE | Use case: detectar bloques ocupados del usuario en rango de fechas |
+| P3-CAL-009 | FEATURE | P1 | DONE | Use case: crear bloque de tarea planificada en Google Calendar (opcional por usuario) |
+| P3-CAL-010 | FEATURE | P1 | DONE | Use case: desconectar integración con revocación de token en Google |
+| P3-CAL-011 | FEATURE | P1 | DONE | Operación de sync idempotente (evitar duplicados en `external_calendar_events`) |
+| P3-CAL-012 | FEATURE | P1 | DONE | Manejo de fallos del proveedor externo con reintentos seguros |
+| P3-CAL-013 | FEATURE | P1 | DONE | Controller REST: `GET /integrations/google-calendar/connect` |
+| P3-CAL-014 | FEATURE | P1 | DONE | Controller REST: `GET /integrations/google-calendar/callback` |
+| P3-CAL-015 | FEATURE | P1 | DONE | Controller REST: `POST /integrations/google-calendar/sync` |
+| P3-CAL-016 | FEATURE | P1 | DONE | Controller REST: `DELETE /integrations/google-calendar` |
+| P3-CAL-017 | FEATURE | P1 | DONE | Controller REST: `GET /integrations/google-calendar/status` |
+| P3-CAL-018 | SECURITY | P0 | DONE | Validar state parameter del callback OAuth para prevenir CSRF |
+| P3-CAL-019 | TEST | P1 | DONE | Integration tests: flujo OAuth completo con mock de Google |
+| P3-CAL-020 | TEST | P1 | DONE | Unit tests: detección de conflictos con bloques de Google Calendar |
 
 ### 3.2 Planning Engine - Calendar Constraints
 
 | ID | Tipo | Prioridad | Estado | Título |
 |---|---|---|---|---|
-| P3-PLAN-001 | FEATURE | P0 | TODO | Integrar busy blocks de Google Calendar como entrada del planning engine |
-| P3-PLAN-002 | FEATURE | P0 | TODO | Implementar restricción: no superponer tareas con eventos de Google Calendar |
-| P3-PLAN-003 | TEST | P1 | TODO | Unit tests: planning engine con busy blocks de calendario externo |
+| P3-PLAN-001 | FEATURE | P0 | DONE | Integrar busy blocks de Google Calendar como entrada del planning engine |
+| P3-PLAN-002 | FEATURE | P0 | DONE | Implementar restricción: no superponer tareas con eventos de Google Calendar |
+| P3-PLAN-003 | TEST | P1 | DONE | Unit tests: planning engine con busy blocks de calendario externo |
 
 ### 3.3 Frontend - Google Calendar
 
 | ID | Tipo | Prioridad | Estado | Título |
 |---|---|---|---|---|
-| P3-FE-001 | FEATURE | P1 | TODO | Pantalla de configuración: conectar cuenta Google Calendar |
-| P3-FE-002 | FEATURE | P1 | TODO | Pantalla de configuración: estado de conexión y opción de desconectar |
-| P3-FE-003 | FEATURE | P1 | TODO | Visualización de eventos importados de Google Calendar en vistas de calendario |
-| P3-FE-004 | FEATURE | P1 | TODO | Toggle de usuario para crear bloques de tarea en Google Calendar |
+| P3-FE-001 | FEATURE | P1 | DONE | Pantalla de configuración: conectar cuenta Google Calendar |
+| P3-FE-002 | FEATURE | P1 | DONE | Pantalla de configuración: estado de conexión y opción de desconectar |
+| P3-FE-003 | FEATURE | P1 | DONE | Visualización de eventos importados de Google Calendar en vistas de calendario |
+| P3-FE-004 | FEATURE | P1 | DONE | Toggle de usuario para crear bloques de tarea en Google Calendar |
 
 ---
 
@@ -331,14 +352,26 @@ Antes de marcar una feature como `DONE`, verificar:
 
 ---
 
-## Conteo de Items por Phase
+## Estado de Fases
 
-| Phase | Total Items | P0 | P1 | P2 | P3 |
-|---|---|---|---|---|---|
-| Phase 1 - Foundation | 67 | 22 | 39 | 6 | 0 |
-| Phase 2 - Planning MVP | 28 | 17 | 11 | 0 | 0 |
-| Phase 3 - Google Calendar | 24 | 13 | 11 | 0 | 0 |
-| Phase 4 - Analytics and Support | 18 | 0 | 7 | 11 | 0 |
-| Phase 5 - AI-Ready Evolution | 7 | 0 | 0 | 0 | 7 |
-| Security Cross-Cutting | 9 | 5 | 4 | 0 | 0 |
-| **Total** | **153** | **57** | **72** | **17** | **7** |
+| Phase | Estado | Items | P0 | P1 | P2 | P3 | DONE |
+|---|---|---|---|---|---|---|---|
+| Phase 1 - Foundation | ⏳ TODO | 67 | 22 | 39 | 6 | 0 | 0 |
+| Phase 2 - Planning MVP | ✅ DONE | 28 | 17 | 11 | 0 | 0 | 28 |
+| Phase 3 - Google Calendar | ✅ DONE | 24 | 13 | 11 | 0 | 0 | 24 |
+| Phase 4 - Analytics and Support | ⏳ TODO | 18 | 0 | 7 | 11 | 0 | 0 |
+| Phase 5 - AI-Ready Evolution | ℹ️ MVP | 7 | 0 | 0 | 0 | 7 | 0 |
+| Security Cross-Cutting | 🔄 Parcial | 9 | 5 | 4 | 0 | 0 | 3 |
+| **MVP Total** | **2/4** | **153** | **57** | **72** | **17** | **7** | **55** |
+
+## Progreso General
+
+```
+████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░ 36% (55/153 items completados)
+
+Phase 1: 0% (0/67) ⏳
+Phase 2: 100% (28/28) ✅
+Phase 3: 100% (24/24) ✅
+Phase 4: 0% (0/18) ⏳
+Security: 33% (3/9) 🔄
+```

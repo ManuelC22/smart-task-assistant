@@ -3,10 +3,12 @@ import { ICalendarIntegrationRepository } from '../../domain/repositories/calend
 import { CalendarIntegration } from '../../domain/entities/calendar-integration.entity';
 import { CalendarProvider } from '../../domain/enums/calendar.enums';
 import { NotFoundException } from '@nestjs/common';
+import { IAuditLogger } from '../../../identity/application/ports/audit-logger.port';
 
 describe('DisconnectGoogleCalendarUseCase', () => {
   let useCase: DisconnectGoogleCalendarUseCase;
   let repo: jest.Mocked<ICalendarIntegrationRepository>;
+  let audit: jest.Mocked<IAuditLogger>;
 
   const mockIntegration = CalendarIntegration.create({
     id: 'int-1',
@@ -28,7 +30,8 @@ describe('DisconnectGoogleCalendarUseCase', () => {
       deactivate: jest.fn(),
       deleteTokens: jest.fn(),
     };
-    useCase = new DisconnectGoogleCalendarUseCase(repo);
+    audit = { log: jest.fn() };
+    useCase = new DisconnectGoogleCalendarUseCase(repo, audit);
   });
 
   it('disconnects and deletes tokens', async (): Promise<void> => {

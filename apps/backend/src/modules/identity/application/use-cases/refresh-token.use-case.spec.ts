@@ -6,6 +6,7 @@ import { IUserRepository } from '../../domain/repositories/user.repository.inter
 import { IRefreshTokenRepository } from '../../domain/repositories/refresh-token.repository.interface';
 import { ITokenService } from '../ports/token-service.port';
 import { IAuditLogger } from '../ports/audit-logger.port';
+import { MetricsService } from '../../../../shared/observability/metrics.service';
 
 const makeToken = (overrides: Partial<Parameters<typeof RefreshToken.create>[0]> = {}): RefreshToken =>
   RefreshToken.create({
@@ -26,6 +27,7 @@ describe('RefreshTokenUseCase', () => {
   let tokenRepo: jest.Mocked<IRefreshTokenRepository>;
   let tokenService: jest.Mocked<ITokenService>;
   let audit: jest.Mocked<IAuditLogger>;
+  let metrics: jest.Mocked<MetricsService>;
 
   beforeEach(() => {
     userRepo = {
@@ -44,8 +46,9 @@ describe('RefreshTokenUseCase', () => {
     };
     tokenService = { generateTokenPair: jest.fn(), verifyAccessToken: jest.fn() };
     audit = { log: jest.fn() };
+    metrics = { increment: jest.fn(), recordLatency: jest.fn(), getCounter: jest.fn(), getPercentile: jest.fn(), snapshot: jest.fn() } as unknown as jest.Mocked<MetricsService>;
 
-    useCase = new RefreshTokenUseCase(userRepo, tokenRepo, tokenService, audit);
+    useCase = new RefreshTokenUseCase(userRepo, tokenRepo, tokenService, audit, metrics);
   });
 
   it('should rotate the token and return new pair', async () => {

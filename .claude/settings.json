@@ -7,7 +7,18 @@
       "Bash(pnpm install *)",
       "Bash(grep -v \"^$\")",
       "Bash(pnpm --filter backend test)",
-      "Bash(pnpm --filter backend build)"
+      "Bash(pnpm --filter backend build)",
+      "Bash(pnpm --filter frontend lint)",
+      "Bash(pnpm --filter frontend build)",
+      "Bash(pnpm --filter frontend test)",
+      "Bash(pnpm --filter frontend type-check)",
+      "Bash(pnpm lint)",
+      "Bash(pnpm build)",
+      "Bash(pnpm test)",
+      "Bash(pnpm *)",
+      "Write(apps/backend/**)",
+      "Write(apps/frontend/**)",
+      "PowerShell(Get-Process -Name \"node\" -ErrorAction SilentlyContinue | Select-Object Id, CPU, @{N='Cmd';E={\\($_ | Select-Object -ExpandProperty Path\\)}} | Format-Table -AutoSize)"
     ]
   }
 }

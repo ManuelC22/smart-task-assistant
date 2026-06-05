@@ -7,6 +7,7 @@ import { ICalendarTokenStorePort, CALENDAR_TOKEN_STORE_PORT } from '../ports/cal
 import { ICalendarIntegrationRepository, CALENDAR_INTEGRATION_REPOSITORY } from '../../domain/repositories/calendar-integration.repository.interface';
 import { CalendarIntegration } from '../../domain/entities/calendar-integration.entity';
 import { CalendarProvider } from '../../domain/enums/calendar.enums';
+import { IAuditLogger, AUDIT_LOGGER } from '../../../identity/application/ports/audit-logger.port';
 
 export interface HandleGoogleCallbackCommand {
   code: string;
@@ -33,6 +34,8 @@ export class HandleGoogleCallbackUseCase {
     private readonly tokenStorePort: ICalendarTokenStorePort,
     @Inject(CALENDAR_INTEGRATION_REPOSITORY)
     private readonly integrationRepo: ICalendarIntegrationRepository,
+    @Inject(AUDIT_LOGGER)
+    private readonly audit: IAuditLogger,
   ) {}
 
   async execute(command: HandleGoogleCallbackCommand): Promise<HandleGoogleCallbackResult> {
@@ -69,6 +72,13 @@ export class HandleGoogleCallbackUseCase {
     });
 
     this.logger.log({ userId, integrationId: saved.id }, 'Google Calendar connected');
+
+    await this.audit.log({
+      event: 'calendar.google.connected',
+      userId,
+      metadata: { integrationId: saved.id },
+    });
+
     return { integrationId: saved.id, calendarId };
   }
 }

@@ -1,6 +1,7 @@
 import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { v4 as uuidv4 } from 'uuid';
 import * as crypto from 'crypto';
+import { MetricsService } from '../../../../shared/observability/metrics.service';
 import { IUserRepository, USER_REPOSITORY } from '../../domain/repositories/user.repository.interface';
 import { IRefreshTokenRepository, REFRESH_TOKEN_REPOSITORY } from '../../domain/repositories/refresh-token.repository.interface';
 import { RefreshToken } from '../../domain/entities/refresh-token.entity';
@@ -25,6 +26,7 @@ export class RefreshTokenUseCase {
     @Inject(REFRESH_TOKEN_REPOSITORY) private readonly tokenRepo: IRefreshTokenRepository,
     @Inject(TOKEN_SERVICE) private readonly tokenService: ITokenService,
     @Inject(AUDIT_LOGGER) private readonly audit: IAuditLogger,
+    private readonly metrics: MetricsService,
   ) {}
 
   async execute(input: RefreshTokenInput): Promise<RefreshTokenOutput> {
@@ -44,6 +46,7 @@ export class RefreshTokenUseCase {
         ipAddress: input.ipAddress,
         correlationId: input.correlationId,
       });
+      this.metrics.increment('auth_invalid_refresh_total');
       throw new UnauthorizedException('Refresh token reuse detected');
     }
 

@@ -20,7 +20,11 @@ import { Route as OnboardingScheduleRouteImport } from './app/router/routes/onbo
 import { Route as OnboardingLifeBalanceRouteImport } from './app/router/routes/onboarding.life-balance'
 import { Route as OnboardingAvailabilityRouteImport } from './app/router/routes/onboarding.availability'
 import { Route as AuthenticatedTasksRouteImport } from './app/router/routes/_authenticated.tasks'
+import { Route as AuthenticatedSettingsRouteImport } from './app/router/routes/_authenticated.settings'
 import { Route as AuthenticatedProfileRouteImport } from './app/router/routes/_authenticated.profile'
+import { Route as AuthenticatedCalendarRouteImport } from './app/router/routes/_authenticated.calendar'
+import { Route as AuthenticatedBalanceRouteImport } from './app/router/routes/_authenticated.balance'
+import { Route as AuthenticatedAnalyticsRouteImport } from './app/router/routes/_authenticated.analytics'
 
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
@@ -76,9 +80,29 @@ const AuthenticatedTasksRoute = AuthenticatedTasksRouteImport.update({
   path: '/tasks',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedCalendarRoute = AuthenticatedCalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedBalanceRoute = AuthenticatedBalanceRouteImport.update({
+  id: '/balance',
+  path: '/balance',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAnalyticsRoute = AuthenticatedAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 
@@ -89,7 +113,11 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof OnboardingRouteWithChildren
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/analytics': typeof AuthenticatedAnalyticsRoute
+  '/balance': typeof AuthenticatedBalanceRoute
+  '/calendar': typeof AuthenticatedCalendarRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/settings': typeof AuthenticatedSettingsRoute
   '/tasks': typeof AuthenticatedTasksRoute
   '/onboarding/availability': typeof OnboardingAvailabilityRoute
   '/onboarding/life-balance': typeof OnboardingLifeBalanceRoute
@@ -102,7 +130,11 @@ export interface FileRoutesByTo {
   '/onboarding': typeof OnboardingRouteWithChildren
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/analytics': typeof AuthenticatedAnalyticsRoute
+  '/balance': typeof AuthenticatedBalanceRoute
+  '/calendar': typeof AuthenticatedCalendarRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/settings': typeof AuthenticatedSettingsRoute
   '/tasks': typeof AuthenticatedTasksRoute
   '/onboarding/availability': typeof OnboardingAvailabilityRoute
   '/onboarding/life-balance': typeof OnboardingLifeBalanceRoute
@@ -117,7 +149,11 @@ export interface FileRoutesById {
   '/onboarding': typeof OnboardingRouteWithChildren
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/analytics': typeof AuthenticatedAnalyticsRoute
+  '/_authenticated/balance': typeof AuthenticatedBalanceRoute
+  '/_authenticated/calendar': typeof AuthenticatedCalendarRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/tasks': typeof AuthenticatedTasksRoute
   '/onboarding/availability': typeof OnboardingAvailabilityRoute
   '/onboarding/life-balance': typeof OnboardingLifeBalanceRoute
@@ -132,7 +168,11 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/register'
     | '/reset-password'
+    | '/analytics'
+    | '/balance'
+    | '/calendar'
     | '/profile'
+    | '/settings'
     | '/tasks'
     | '/onboarding/availability'
     | '/onboarding/life-balance'
@@ -145,7 +185,11 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/register'
     | '/reset-password'
+    | '/analytics'
+    | '/balance'
+    | '/calendar'
     | '/profile'
+    | '/settings'
     | '/tasks'
     | '/onboarding/availability'
     | '/onboarding/life-balance'
@@ -159,7 +203,11 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/register'
     | '/reset-password'
+    | '/_authenticated/analytics'
+    | '/_authenticated/balance'
+    | '/_authenticated/calendar'
     | '/_authenticated/profile'
+    | '/_authenticated/settings'
     | '/_authenticated/tasks'
     | '/onboarding/availability'
     | '/onboarding/life-balance'
@@ -255,6 +303,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTasksRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/settings': {
+      id: '/_authenticated/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/profile': {
       id: '/_authenticated/profile'
       path: '/profile'
@@ -262,16 +317,45 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProfileRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/calendar': {
+      id: '/_authenticated/calendar'
+      path: '/calendar'
+      fullPath: '/calendar'
+      preLoaderRoute: typeof AuthenticatedCalendarRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/balance': {
+      id: '/_authenticated/balance'
+      path: '/balance'
+      fullPath: '/balance'
+      preLoaderRoute: typeof AuthenticatedBalanceRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/analytics': {
+      id: '/_authenticated/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AuthenticatedAnalyticsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
 interface AuthenticatedRouteChildren {
+  AuthenticatedAnalyticsRoute: typeof AuthenticatedAnalyticsRoute
+  AuthenticatedBalanceRoute: typeof AuthenticatedBalanceRoute
+  AuthenticatedCalendarRoute: typeof AuthenticatedCalendarRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedTasksRoute: typeof AuthenticatedTasksRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedAnalyticsRoute: AuthenticatedAnalyticsRoute,
+  AuthenticatedBalanceRoute: AuthenticatedBalanceRoute,
+  AuthenticatedCalendarRoute: AuthenticatedCalendarRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedTasksRoute: AuthenticatedTasksRoute,
 }
 

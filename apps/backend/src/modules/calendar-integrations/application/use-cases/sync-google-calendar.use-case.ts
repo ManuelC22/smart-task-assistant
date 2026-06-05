@@ -1,5 +1,6 @@
 ﻿import { Inject, Injectable, NotFoundException, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import { MetricsService } from '../../../../shared/observability/metrics.service';
 import { Repository } from 'typeorm';
 import { IGoogleCalendarPort, GOOGLE_CALENDAR_PORT } from '../ports/google-calendar.port';
 import { ITokenEncryptionPort, TOKEN_ENCRYPTION_PORT } from '../ports/token-encryption.port';
@@ -33,6 +34,7 @@ export class SyncGoogleCalendarUseCase {
     private readonly integrationRepo: ICalendarIntegrationRepository,
     @InjectRepository(ExternalCalendarEventOrmEntity)
     private readonly eventRepo: Repository<ExternalCalendarEventOrmEntity>,
+    private readonly metrics: MetricsService,
   ) {}
 
   async execute(command: SyncGoogleCalendarCommand): Promise<SyncGoogleCalendarResult> {
@@ -75,6 +77,7 @@ export class SyncGoogleCalendarUseCase {
     });
     await this.integrationRepo.save(updated);
 
+    this.metrics.increment('calendar_sync_success_total');
     return { syncedEventsCount: events.length, lastSyncedAt: now };
   }
 

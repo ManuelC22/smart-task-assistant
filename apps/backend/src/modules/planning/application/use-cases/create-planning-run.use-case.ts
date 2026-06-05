@@ -1,5 +1,6 @@
 ﻿import { Inject, Injectable, Logger } from '@nestjs/common';
 import { v4 as uuidv4 } from 'uuid';
+import { MetricsService } from '../../../../shared/observability/metrics.service';
 import { PlanningRun, ScheduledTaskSlot } from '../../domain/entities/planning-run.entity';
 import { PlanningRunStatus, PLANNING_RULE_VERSION, LifeArea } from '../../domain/enums/planning.enums';
 import { PriorityScore } from '../../domain/value-objects/priority-score.vo';
@@ -37,6 +38,7 @@ export class CreatePlanningRunUseCase {
     private readonly lifeAreaTargetsPort: ILifeAreaTargetsPort,
     @Inject(BUSY_BLOCK_PORT)
     private readonly busyBlockPort: IBusyBlockPort,
+    private readonly metrics: MetricsService,
   ) {}
 
   async execute(command: CreatePlanningRunCommand): Promise<CreatePlanningRunResult> {
@@ -86,6 +88,8 @@ export class CreatePlanningRunUseCase {
       });
       await this.planningRunRepository.save(completedRun);
 
+      this.metrics.increment('planning_runs_total');
+      this.metrics.increment('planning_runs_success_total');
       return {
         planningRunId: completedRun.id,
         scheduledCount: slots.length,
@@ -107,6 +111,8 @@ export class CreatePlanningRunUseCase {
         createdAt: pendingRun.createdAt,
       });
       await this.planningRunRepository.save(failedRun);
+      this.metrics.increment('planning_runs_total');
+      this.metrics.increment('planning_runs_failed_total');
       throw error;
     }
   }

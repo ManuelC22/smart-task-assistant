@@ -12,6 +12,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Tareas', to: '/tasks' },
   { label: 'Calendario', to: '/calendar' },
   { label: 'Balance de vida', to: '/balance' },
+  { label: 'Analytics', to: '/analytics' },
   { label: 'Configuracion', to: '/settings' },
 ];
 

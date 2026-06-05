@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { GlobalExceptionFilter } from './shared/presentation/filters/global-exception.filter';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -7,12 +7,15 @@ import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { LoggerModule } from 'nestjs-pino';
 import * as Joi from 'joi';
 import { databaseConfig } from './shared/infrastructure/database/database.config';
+import { ObservabilityModule } from './shared/observability/observability.module';
+import { LatencyInterceptor } from './shared/observability/latency.interceptor';
 import { AuditModule } from './modules/audit/audit.module';
 import { IdentityModule } from './modules/identity/identity.module';
 import { UsersModule } from './modules/users/users.module';
 import { TasksModule } from './modules/tasks/tasks.module';
 import { PlanningModule } from './modules/planning/planning.module';
 import { CalendarIntegrationsModule } from './modules/calendar-integrations/calendar-integrations.module';
+import { AnalyticsModule } from './modules/analytics/analytics.module';
 
 @Module({
   imports: [
@@ -47,12 +50,14 @@ import { CalendarIntegrationsModule } from './modules/calendar-integrations/cale
       { name: 'api', ttl: 60_000, limit: 100 },
     ]),
 
+    ObservabilityModule,
     AuditModule,
     IdentityModule,
     UsersModule,
     TasksModule,
     PlanningModule,
     CalendarIntegrationsModule,
+    AnalyticsModule,
 
     LoggerModule.forRoot({
       pinoHttp: {
@@ -79,6 +84,10 @@ import { CalendarIntegrationsModule } from './modules/calendar-integrations/cale
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
+    },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: LatencyInterceptor,
     },
   ],
 })
